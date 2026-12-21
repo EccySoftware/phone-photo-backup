@@ -244,6 +244,11 @@ End
 		  btnRemove.Enabled = lstBackup.SelectedRowCount > 0
 		  btnChoose.Enabled = mAlready.Count > 0
 		  lblChoice.Text = mMessage
+		  // After a change the message says what changed; say what to do next as well, or the
+		  // instructions are gone until something else is clicked.
+		  If mMessage.BeginsWith("Added ") Or mMessage.BeginsWith("Removed ") Or mMessage.BeginsWith("Back to ") Then
+		    lblChoice.Text = mMessage + " " + If(mAlready.Count = 0, "Add at least one folder to back up.", "Add or remove more files/folders, or click Use This List.")
+		  End If
 		  If mMessage = "" Then lblChoice.Text = If(mAlready.Count = 0, "Add at least one folder to back up.", "Click a folder to see what is in it. To change the list, first remove any files/folders you do not require from 'Will be backed up', then add the files/folders you want. Then click Use This List.")
 		End Sub
 	#tag EndMethod
