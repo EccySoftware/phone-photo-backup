@@ -1,13 +1,40 @@
 # Phone Photo Backup (Xojo, Linux)
 
-Copies photos and videos from an Android phone to a folder on a Linux computer over a USB cable.
-Only new or changed files are copied, the copies can be checked against the phone, and **Restore**
-puts missing photos back on the phone.
+Copies photos and videos, and any other files you choose, from an Android phone to a folder on a
+Linux computer over a USB cable. Only new or changed files are copied, the copies can be checked
+against the phone, and **Restore** puts missing files back on the phone.
 
-**Other files too:** it copies only photos and videos unless you choose otherwise. In **Choose...**
-you can add single files, such as a document or a password-manager file, and they are copied with
-every backup. Or untick *Only photos and videos* to copy every type of file in the chosen folders.
-See [Choosing phone folders](#choosing-phone-folders).
+## What it can copy, and what it can't
+
+It copies *files*: the photos, videos, documents and other files you can see in the phone's Files
+app. That makes it more than a photo backup. It is not a full backup of an Android phone, though.
+
+**It can copy**
+
+* **Photos and videos**, from the camera folder (DCIM), Pictures, Movies and any other folder you
+  choose.
+* **Single files you pick** in **Choose...**, such as a document or a password-manager file. They are
+  copied with every backup. For a file whose name has a date or number in it, you can also include
+  newer copies with a similar name. See [Choosing phone folders](#choosing-phone-folders).
+* **Every file in a folder**, of any type, if you untick *Only photos and videos*.
+* **Any of these back to the phone.** Restore is not limited to photos: it sends back whatever is in
+  the backup folder you choose and missing from the phone.
+
+**It can't copy**
+
+* **What apps keep to themselves**: contacts, text messages, call history, chats (for example
+  WhatsApp), app settings and saved games. Android does not let a program on a computer reach these
+  over a USB cable. Use Google's own backup, or each app's backup, for them.
+* **The apps themselves.** They are installed again from Google Play.
+* **The `Android` folder**, which holds apps' working data. It is left out when the whole phone is
+  scanned, because copying it back could confuse the apps.
+* **Hidden files and folders**, whose names start with a dot, such as thumbnail caches and the
+  phone's recycle bin.
+
+A file put back on the phone, such as a password-manager file, is just a file again: the app may need
+you to open or import it.
+
+## Connecting and building
 
 Four ways to connect, chosen under *Connection*: **Direct MTP** (built in), **MTP** through the
 desktop's GVFS, **go-mtpfs** (all three use the phone's File transfer mode) or **ADB** (USB
@@ -189,6 +216,6 @@ Parts that come with it under their own terms:
 * The libraries in `PhonePhotoBackup Libs` are the Xojo runtime, which belongs to Xojo, Inc. and is not
   covered by the MIT licence.
 
-Android and Google Photos are trademarks of Google LLC. This program is not made by, or connected with, Google.
+Android, Google Photos and Google Play are trademarks of Google LLC. This program is not made by, or connected with, Google. Other names are trademarks of their owners.
 
 Problems and questions: https://github.com/EccySoftware/phone-photo-backup/issues, or email software@eccleston.com.
