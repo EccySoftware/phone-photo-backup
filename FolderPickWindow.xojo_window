@@ -94,7 +94,9 @@ End
 		  lblHint = MakeLabel("Double-click a folder to look inside, or a picture to see it.", 376, 480, 524)
 		  lblHint.FontSize = 11
 		  lblHint.TextColor = &c808080
-		  lblChoice = MakeLabel("", 20, 526, 860)
+		  lblChoice = MakeLabel("", 20, 520, 555)
+		  lblChoice.Multiline = True // two or three lines beside the buttons: some messages are long
+		  lblChoice.Height = 70
 		  lblChoice.LockRight = True
 		  btnChoose = MakeButton("Choose This Folder", 590, 554, 180)
 		  AddHandler btnChoose.Pressed, WeakAddressOf ChoosePressed
@@ -222,7 +224,8 @@ End
 		  Next
 		  For row As Integer = 0 To lstFolders.LastRowIndex
 		    Var name As String = lstFolders.RowTagAt(row).StringValue
-		    lstFolders.CellTextAt(row, 0) = name + If(InBackup(Joined(mFolder, name)), "   (in the list)", "")
+		    Var owner As String = OwnerInBackup(Joined(mFolder, name))
+		    lstFolders.CellTextAt(row, 0) = name + If(owner = "", "", If(owner = Joined(mFolder, name), "   (in the list)", "   (part of " + owner + ")"))
 		  Next
 		  mMessage = message
 		  UpdateBackupButtons
@@ -241,7 +244,7 @@ End
 		  btnRemove.Enabled = lstBackup.SelectedRowCount > 0
 		  btnChoose.Enabled = mAlready.Count > 0
 		  lblChoice.Text = mMessage
-		  If mMessage = "" Then lblChoice.Text = If(mAlready.Count = 0, "Add at least one folder to back up.", "Click a folder to see what is in it. Add or remove folders, then click Use These Folders.")
+		  If mMessage = "" Then lblChoice.Text = If(mAlready.Count = 0, "Add at least one folder to back up.", "Click a folder to see what is in it. To change the list, first remove what you don't want from 'Will be backed up', then add folders. Then click Use These Folders.")
 		End Sub
 	#tag EndMethod
 
@@ -352,7 +355,15 @@ End
 		  For row As Integer = 0 To lstFolders.LastRowIndex
 		    If Not lstFolders.RowSelectedAt(row) Then Continue
 		    Var rel As String = Joined(mFolder, lstFolders.RowTagAt(row).StringValue)
-		    If InBackup(rel) Then Continue
+		    Var owner As String = OwnerInBackup(rel)
+		    If owner = rel Then
+		      problem = "'" + rel + "' is already in the list."
+		      Continue
+		    ElseIf owner <> "" Then
+		      // Silently ignoring this confused a tester: say why, and what to do instead.
+		      problem = "'" + rel + "' is already backed up as part of '" + owner + "'. To back up only '" + rel + "', first remove '" + owner + "' from the list, then add '" + rel + "'."
+		      Continue
+		    End If
 		    If rel.IndexOf(",") >= 0 Then
 		      problem = "'" + rel + "' can't be added: the list is comma separated."
 		      Continue
@@ -843,7 +854,8 @@ End
 		    mShow = If(Chosen.Count > 0, Chosen(0), "")
 		    mMessage = ""
 		    If Chosen.Count = 1 And mFolder <> "" And InBackup(Chosen(0)) And mAlready.IndexOf(Chosen(0)) < 0 Then
-		      mMessage = "Already included in " + OwnerInBackup(Chosen(0)) + ". To back up only some of its folders, remove " + OwnerInBackup(Chosen(0)) + " first."
+		      Var owner As String = OwnerInBackup(Chosen(0))
+		      mMessage = Chosen(0) + " is already backed up as part of " + owner + ". To back up only " + Chosen(0) + ", first select " + owner + " under 'Will be backed up' and click Remove, then add " + Chosen(0) + "."
 		    End If
 		    UpdateBackupButtons
 		    Return

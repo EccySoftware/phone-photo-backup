@@ -1,7 +1,7 @@
 #tag Class
 Protected Class App
 Inherits DesktopApplication
-	#tag Constant, Name = kBuildStamp, Type = String, Dynamic = False, Default = \"2026-12-21 17:18", Scope = Public
+	#tag Constant, Name = kBuildStamp, Type = String, Dynamic = False, Default = \"2026-12-21 17:34", Scope = Public
 	#tag EndConstant
 
 	#tag Constant, Name = kAppName, Type = String, Dynamic = False, Default = \"Phone Photo Backup", Scope = Public
