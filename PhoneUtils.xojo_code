@@ -168,6 +168,7 @@ Protected Module PhoneUtils
 		  End Try
 		  candidates.Add("/usr/local/bin/mtphelper")
 		  #If TargetMacOS Then
+		    candidates.Add("/opt/local/bin/mtphelper") // MacPorts
 		    candidates.Add("/opt/homebrew/bin/mtphelper")
 		  #EndIf
 		  For Each c As String In candidates
@@ -364,10 +365,11 @@ Protected Module PhoneUtils
 	#tag Method, Flags = &h0
 		Function AdbExePath() As String
 		  // Full path of the adb program, or "" if it is not installed.
-		  // Apps started from the macOS Finder don't see Homebrew's PATH, so check the usual places first.
+		  // Apps started from the macOS Finder don't see MacPorts' or Homebrew's PATH, so check the usual places first.
 		  Var candidates() As String = Array("/usr/local/bin/adb", "/usr/bin/adb")
 		  #If TargetMacOS Then
 		    candidates.AddAt(0, "/opt/homebrew/bin/adb")
+		    candidates.AddAt(0, "/opt/local/bin/adb") // MacPorts
 		  #EndIf
 		  Var home As FolderItem = SpecialFolder.UserHome
 		  If home <> Nil Then

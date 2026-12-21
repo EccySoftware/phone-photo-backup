@@ -484,7 +484,7 @@ End
 		  End If
 		  Var setup As String
 		  #If TargetMacOS Then
-		    setup = "On the Mac, once:  install Homebrew's libusb   (brew install libusb)" + EndOfLine + _
+		    setup = "On the Mac, once:  install libusb   (MacPorts: sudo port install libusb)" + EndOfLine + _
 		    "If Android File Transfer is installed, quit it: it grabs the phone." + EndOfLine
 		  #Else
 		    setup = "This app gives the phone back to the desktop's own MTP handling (GVFS) only when you switch connection and click Find Phone." + EndOfLine
@@ -693,7 +693,7 @@ End
 		  
 		  Var installLine, step5 As String
 		  #If TargetMacOS Then
-		    installLine = "brew install android-platform-tools  (Homebrew)"
+		    installLine = "Google's SDK Platform Tools (developer.android.com/tools/releases/platform-tools)"
 		    step5 = "5. If no prompt appears, unplug and reconnect the cable, then unlock the phone again."
 		  #Else
 		    installLine = "sudo dnf install android-tools"
