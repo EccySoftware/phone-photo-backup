@@ -100,8 +100,8 @@ phone's folders, what is inside each one, and the list of folders to back up (Ad
 A folder already covered by one in the list isn't added twice, and folders inside other listed
 folders are skipped when the backup runs. Removing a folder from the list keeps its backed-up files.
 
-**First remove, then add.** To change the list, start by removing what you don't want: select it
-under *Will be backed up* and click **Remove**. Then add the folders you want. This matters most for
+**First remove, then add.** To change the list, first remove any files/directories you do not require from
+*Will be backed up*: select them and click **Remove**. Then add the folders you want. This matters most for
 part of a folder: to back up `DCIM/Camera` but not the rest of `DCIM`, remove `DCIM` first, then
 find `DCIM/Camera` on the left and click **Add**. While `DCIM` is still in the list, `DCIM/Camera`
 is already part of it, so it can't be added (the window says so).
