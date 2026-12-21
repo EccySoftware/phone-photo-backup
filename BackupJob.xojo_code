@@ -7,6 +7,7 @@ Inherits Thread
 		  mPhoneLost = False
 		  mScanErrors = 0
 		  mFilesScanned = 0
+		  mZoneFixed = 0
 		  mSeen = New Dictionary
 		  mPlanRel.ResizeTo(-1)
 		  mPlanRemote.ResizeTo(-1)
@@ -149,6 +150,16 @@ Inherits Thread
 		  If mPhoneLost Then
 		    Log("The phone disconnected during the scan and could not be reconnected. Nothing was copied or deleted.")
 		    Return
+		  End If
+		  
+		  If mZoneFixed > 0 Then
+		    If VerifyOnly Then
+		      Log(mZoneFixed.ToString + " file(s) have a backup date out by whole hours (a time-zone difference from older versions); the next backup corrects them.")
+		    ElseIf DryRun Then
+		      Log(mZoneFixed.ToString + " file(s) already backed up have a date out by whole hours (from older versions): a backup would correct their dates without copying them.")
+		    Else
+		      Log("Corrected the date of " + mZoneFixed.ToString + " file(s) already backed up (out by whole hours, from older versions). They were not copied again.")
+		    End If
 		  End If
 		  
 		  If VerifyOnly Then
@@ -368,6 +379,14 @@ Inherits Thread
 		    If parts.Count > 1 Then oldSecs = parts(1).ToInt64
 		    If Not dest.Exists Then
 		      reason = "missing from backup"
+		    ElseIf oldSize = size And dest.Length = size And IsZoneShift(secs - oldSecs) Then
+		      // The same file with its time read in another time zone: before 1.1.4, Direct MTP and
+		      // go-mtpfs read the phone's clock time as UTC. Correct the index and the backup's date.
+		      mZoneFixed = mZoneFixed + 1
+		      If Not VerifyOnly Then
+		        mManifest.Value(key) = size.ToString + Chr(9) + secs.ToString
+		        If Not DryRun Then SetModTime(dest, secs)
+		      End If
 		    ElseIf oldSize <> size Or Abs(oldSecs - secs) > 2 Then
 		      reason = "changed"
 		    End If
@@ -1192,6 +1211,17 @@ Inherits Thread
 	#tag EndMethod
 
 	#tag Method, Flags = &h21
+		Private Function IsZoneShift(diff As Int64) As Boolean
+		  // True for a difference of whole quarter hours up to 14 hours (time zones and summer time),
+		  // allowing the usual 2 seconds either way.
+		  Var d As Int64 = Abs(diff)
+		  If d <= 2 Or d > 14 * 3600 + 2 Then Return False
+		  Var r As Int64 = d Mod 900
+		  Return r <= 2 Or r >= 898
+		End Function
+	#tag EndMethod
+
+	#tag Method, Flags = &h21
 		Private Sub SetModTime(f As FolderItem, secs As Int64)
 		  If secs <= 0 Then Return
 		  #If TargetMacOS Then
@@ -1463,6 +1493,10 @@ Inherits Thread
 
 	#tag Property, Flags = &h21
 		Private mMatched As Integer
+	#tag EndProperty
+
+	#tag Property, Flags = &h21
+		Private mZoneFixed As Integer
 	#tag EndProperty
 
 	#tag Property, Flags = &h21

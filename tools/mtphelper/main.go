@@ -360,13 +360,13 @@ func decodePropList(b []byte) ([]propElem, error) {
 }
 
 // parseMTPTime reads an MTP date such as 20241128T195219 (or with tenths, a zone or trailing dots),
-// as the library does: the phone's wall clock, kept as UTC.
+// as the library does: the phone's own clock time, which is this computer's local time.
 func parseMTPTime(s string) time.Time {
 	s = strings.TrimRight(s, ".Z")
 	if len(s) < 15 {
 		return time.Time{}
 	}
-	t, err := time.Parse("20060102T150405", s[:15])
+	t, err := time.ParseInLocation("20060102T150405", s[:15], time.Local)
 	if err != nil {
 		return time.Time{}
 	}

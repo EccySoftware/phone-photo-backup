@@ -651,7 +651,6 @@ End
 		  times.SortWith(names, sizes)
 		  Var total As Double
 		  Var zone As TimeZone = TimeZone.Current
-		  If mOnPhone And mMethod = "direct" Then zone = New TimeZone(0) // mtphelper gives the phone's own clock time
 		  For i As Integer = names.LastIndex DownTo 0
 		    total = total + sizes(i)
 		    Var when As String = ""

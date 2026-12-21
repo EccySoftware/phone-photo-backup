@@ -33,6 +33,10 @@ See [docs/Connection-options.md](docs/Connection-options.md) for what each conne
   same size are added to the index without copying them again.
 * Copies go to `name.partial` first and are renamed when complete. The file's date is
   set to match the phone's.
+* Phones give file dates on their own clock, with no time zone, so they are read as this computer's
+  local time. (Before version 1.1.4, Direct MTP and go-mtpfs read them as UTC, which made summer dates
+  an hour late in the UK. A backup made then is corrected by the next backup: files whose date is out
+  by whole hours, with the same size, just get the right date and are not copied again.)
 
 ## go-mtpfs method (Linux)
 

@@ -475,7 +475,7 @@ func (d *Device) bulkWrite(hdr *usbBulkHeader, r io.Reader, size int64) (n int64
 		}
 	}
 	// A transfer that ends exactly on a packet boundary needs a zero-length packet to mark its end.
-	// Pixel Photo Backup patch: upstream also sent one when all the data fitted in the header packet
+	// Phone Photo Backup patch: upstream also sent one when all the data fitted in the header packet
 	// (lastTransfer stayed 0). The phone never reads that packet, so the write waited for the whole
 	// timeout: 10 s on every small request such as SendObjectInfo or a rename.
 	if lastTransfer > 0 {

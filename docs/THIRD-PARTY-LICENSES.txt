@@ -5,15 +5,16 @@ The helper programs installed with Phone Photo Backup (mtphelper, used by the Di
 connection, and go-mtpfs) are built from the open-source software listed below. Each part is
 used under its own licence, which is reproduced here in full.
 
-Change made to go-mtpfs: in mtp/mtp.go, bulkWrite no longer sends an extra zero-length USB
+Changes made to go-mtpfs: in mtp/mtp.go, bulkWrite no longer sends an extra zero-length USB
 packet after a short request whose data fitted in its first packet (the phone never read it,
-so every such request waited for the 10-second USB timeout).
+so every such request waited for the 10-second USB timeout). In mtp/encoding.go, decodeTime
+reads a date without a time zone as local time instead of UTC.
 
 The helpers also use libusb (LGPL 2.1 or later) and, for go-mtpfs, FUSE, which are not
 included: they are the copies installed by the operating system.
 
 ------------------------------------------------------------------------------
-go-mtpfs v1.0.1 (github.com/hanwen/go-mtpfs), with one small change (see below)
+go-mtpfs v1.0.1 (github.com/hanwen/go-mtpfs), with two small changes (see below)
 Used in: mtphelper (Direct MTP) and go-mtpfs
 ------------------------------------------------------------------------------
 

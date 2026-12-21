@@ -214,7 +214,9 @@ func decodeTime(r io.Reader, f reflect.Value) error {
 		// Jolla Sailfish has trailing "Z".
 		s = strings.TrimRight(s, "Z")
 
-		t, err = time.Parse(timeFormat, s)
+		// Phone Photo Backup patch: a date without a time zone is the phone's own clock time, so read
+		// it as local time (upstream read it as UTC, which made summer dates an hour late in the UK).
+		t, err = time.ParseInLocation(timeFormat, s, time.Local)
 		if err != nil {
 			// Nokia lumia has numTZ
 			t, err = time.Parse(timeFormatNumTZ, s)
