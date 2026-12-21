@@ -61,7 +61,7 @@ Exec=phonephotobackup
 Icon=camera-photo
 Terminal=false
 Categories=Graphics;Photography;
-Keywords=android;phone;pixel;mtp;backup;photos;videos;
+Keywords=android;phone;mtp;backup;photos;videos;
 EOF
 
 SUMMARY="Back up photos and videos from an Android phone to a folder"
