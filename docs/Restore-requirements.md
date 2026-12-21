@@ -208,7 +208,7 @@ Still to look at:
   MTP about a second; Camera (3736 files) 4 s with Direct MTP. ADB is written but not tested.
 - Window test switches: `--show-pick=main [--method=..] [--show-path=DCIM/Camera] [--show-view]`.
 - The backup's window also has the list **Will be backed up** (Add, Remove, Defaults = DCIM, Pictures,
-  Movies); it starts with the folders set now, and **Use These Folders** replaces the main window's list.
+  Movies); it starts with the folders set now, and **Use This List** replaces the main window's list.
   Removing a folder never deletes its backed-up files, even with mirror deletions on (only folders still
   in the list are looked at). The main window's button is now called **Choose...**.
 - **Single files in the backup list (2026-12-19):** `file:<path>` entries, `*` allowed in the name
