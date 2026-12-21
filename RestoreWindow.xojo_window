@@ -18,7 +18,7 @@ Begin DesktopWindow RestoreWindow
    MaximumWidth    =   32000
    MenuBar         =   0
    MenuBarVisible  =   False
-   MinimumHeight   =   600
+   MinimumHeight   =   580
    MinimumWidth    =   760
    Resizeable      =   True
    Title           =   "Restore to Phone"
@@ -48,12 +48,6 @@ End
 		Sub Opening()
 		  BuildUI
 		  UpdateButtons
-		  // Use the screen's height so more preview rows fit (the list stretches; the rest moves down).
-		  Try
-		    Var room As Integer = Screen(0).AvailableHeight - 60
-		    If room > Self.Height Then Self.Height = Min(room, 1100)
-		  Catch err As RuntimeException
-		  End Try
 		End Sub
 	#tag EndEvent
 
@@ -76,7 +70,7 @@ End
 		  If method = "direct" Then
 		    lblNote.Text = "Direct MTP keeps the original date of every file it sends."
 		  Else
-		    lblNote.Text = "With this connection the phone may give sent files today's date. Photos sort by the date inside them anyway; Direct MTP also keeps the date of screenshots and videos."
+		    lblNote.Text = "This connection may give sent files today's date (photos still sort by the date inside them). Direct MTP keeps dates."
 		  End If
 		  UpdateButtons
 		End Sub
@@ -108,17 +102,13 @@ End
 		  txtPhoneFolder = New DesktopTextField
 		  txtPhoneFolder.HasBorder = True // made in code it has no outline in some themes (GNOME)
 		  Place(txtPhoneFolder, 150, y - 3, 590, 32, True, False)
-		  txtPhoneFolder.Tooltip = "Where on the phone the files go. Empty: the same places as in the folder (right for a backup of the whole phone)."
+		  txtPhoneFolder.Tooltip = "Where on the phone the files go. Empty: the same places as in the backup (right for a backup of the whole phone). DCIM/Camera: the camera's own folder."
 		  AddHandler txtPhoneFolder.TextChanged, WeakAddressOf PhoneFolderChanged
 		  btnPhoneFolder = MakeButton("Choose...", 750, y - 2, 130, True)
 		  btnPhoneFolder.Tooltip = "Choose a folder on the phone, or make a new one."
 		  AddHandler btnPhoneFolder.Pressed, WeakAddressOf PhoneFolderPressed
-		  Var folderHint As DesktopLabel = MakeLabel("Empty: the same places as in the backup (for a whole-phone backup). DCIM/Camera: the camera's own folder.", 150, y + 31, 730)
-		  folderHint.FontSize = 11
-		  folderHint.TextColor = &c808080
-		  folderHint.LockRight = True
 
-		  y = y + 54
+		  y = y + 40
 		  lbl = MakeLabel("What:", 20, y + 2, 125)
 		  popWhat = New DesktopPopupMenu
 		  Place(popWhat, 150, y - 3, 590, 34, True, False) // and menus 34
@@ -139,10 +129,10 @@ End
 		  AddHandler btnAddFolder.Pressed, WeakAddressOf AddFolderPressed
 		  btnAddFiles = MakeButton("Add Files...", 750, y + 34, 130, True)
 		  AddHandler btnAddFiles.Pressed, WeakAddressOf AddFilesPressed
-		  btnRemoveItem = MakeButton("Remove", 750, y + 70, 130, True)
+		  btnRemoveItem = MakeButton("Remove", 20, y + 34, 120, False)
 		  AddHandler btnRemoveItem.Pressed, WeakAddressOf RemoveItemPressed
 
-		  y = y + 110
+		  y = y + 82
 		  lbl = MakeLabel("Name clashes:", 20, y + 2, 125)
 		  popClash = New DesktopPopupMenu
 		  Place(popClash, 150, y - 3, 590, 34, True, False)
@@ -150,18 +140,15 @@ End
 		  popClash.RowTagAt(0) = "skip"
 		  popClash.AddRow("Keep both (send as 'name (2).jpg')")
 		  popClash.RowTagAt(1) = "keepboth"
-		  popClash.AddRow("Replace only where the phone's copy looks damaged")
+		  popClash.AddRow("Replace only where the phone's copy looks damaged (old copy kept)")
 		  popClash.RowTagAt(2) = "damaged"
 		  popClash.AddRow("Ask for each one")
 		  popClash.RowTagAt(3) = "ask"
 		  popClash.SelectedRowIndex = 0
 		  AddHandler popClash.SelectionChanged, WeakAddressOf ClashChanged
-		  Var hint As DesktopLabel = MakeLabel("A clash is a file of the same name already on the phone but different. Replace never deletes: the phone's copy is renamed 'name.old.jpg'.", 150, y + 30, 730)
-		  hint.FontSize = 11
-		  hint.TextColor = &c808080
-		  hint.LockRight = True
+		  popClash.Tooltip = "A clash is a different file with the same name already on the phone. Replace never deletes: the phone's copy is renamed 'name.old.jpg'."
 
-		  y = y + 56
+		  y = y + 40
 		  chkVerify = New DesktopCheckBox
 		  chkVerify.Caption = "Check every sent file byte for byte afterwards (slower, safest)"
 		  chkVerify.Value = True
@@ -220,7 +207,9 @@ End
 		  btnCompare.LockTop = False
 		  btnCompare.LockBottom = True
 		  AddHandler btnCompare.Pressed, WeakAddressOf ComparePressed
-		  Var clashHint As DesktopLabel = MakeLabel("Double-click a row to see the picture. Clashes: select, then choose.", 492, by + 6, 390)
+		  Var clashHint As DesktopLabel = MakeLabel("Double-click a row to see the picture." + EndOfLine + "Clashes: select rows, then choose.", 492, by - 3, 390)
+		  clashHint.Multiline = True
+		  clashHint.Height = 40
 		  clashHint.FontSize = 11
 		  clashHint.TextColor = &c808080
 		  clashHint.LockTop = False
@@ -237,6 +226,14 @@ End
 		  txtLog.LockTop = False
 		  txtLog.LockBottom = True
 
+		  // Everything below the item list moves up while the list is hidden ("Everything ..."), so the
+		  // preview list and the log fit in a window the size of the main one.
+		  mItemsGap = 82
+		  For i As Integer = 0 To Self.ControlCount - 1
+		    Var c As DesktopUIControl = DesktopUIControl(Self.ControlAt(i))
+		    If c <> Nil And c <> lstPlan And c.LockTop And Not c.LockBottom And c.Top >= lstItems.Top + lstItems.Height Then mBelowItems.Add(c)
+		  Next
+		  mItemsShown = True
 		  WhatChanged(popWhat, Nil)
 		End Sub
 	#tag EndMethod
@@ -372,7 +369,38 @@ End
 	#tag EndMethod
 
 	#tag Method, Flags = &h21
+		Private Sub ShowItems(show As Boolean)
+		  // Show or hide the list of folders and files to restore, moving what is below it.
+		  If show = mItemsShown Or lstItems = Nil Then Return
+		  mItemsShown = show
+		  lstItems.Visible = show
+		  btnAddFolder.Visible = show
+		  btnAddFiles.Visible = show
+		  btnRemoveItem.Visible = show
+		  Var d As Integer = If(show, mItemsGap, -mItemsGap)
+		  For Each c As DesktopUIControl In mBelowItems
+		    c.Top = c.Top + d
+		  Next
+		  Var bottom As Integer = lstPlan.Top + lstPlan.Height
+		  lstPlan.Top = lstPlan.Top + d
+		  lstPlan.Height = Max(60, bottom - lstPlan.Top)
+		  mPlanTop = lstPlan.Top
+		End Sub
+	#tag EndMethod
+
+	#tag Method, Flags = &h0
+		Sub MatchWindow(other As DesktopWindow)
+		  // Open at the same size and place as the main window, so the log at the bottom is on screen.
+		  Self.Width = Max(Self.MinimumWidth, other.Width)
+		  Self.Height = Max(Self.MinimumHeight, other.Height)
+		  Self.Left = other.Left
+		  Self.Top = other.Top
+		End Sub
+	#tag EndMethod
+
+	#tag Method, Flags = &h21
 		Private Sub WhatChanged(sender As DesktopPopupMenu, item As DesktopMenuItem)
+		  ShowItems(popWhat.SelectedRowIndex = 1)
 		  UpdateButtons
 		  InvalidatePlan
 		End Sub
@@ -974,6 +1002,18 @@ End
 
 	#tag Property, Flags = &h21
 		Private mPlanTop As Integer
+	#tag EndProperty
+
+	#tag Property, Flags = &h21
+		Private mBelowItems() As DesktopUIControl
+	#tag EndProperty
+
+	#tag Property, Flags = &h21
+		Private mItemsGap As Integer
+	#tag EndProperty
+
+	#tag Property, Flags = &h21
+		Private mItemsShown As Boolean
 	#tag EndProperty
 
 	#tag Property, Flags = &h21

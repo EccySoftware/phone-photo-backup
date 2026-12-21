@@ -821,6 +821,7 @@ End
 		  End If
 		  Var w As New RestoreWindow
 		  w.Setup(mBackupFolder, method, tag, popPhone.SelectedRowText, MtpHelperPath)
+		  w.MatchWindow(Self)
 		  w.ShowModal(Self)
 		  lblStatus.Text = "Ready."
 		End Sub
@@ -854,6 +855,7 @@ End
 		  Var w As New RestoreWindow
 		  w.Setup(New FolderItem(ArgValue(args, "--show-restore="), FolderItem.PathModes.Native), "direct", _
 		  If(noPhone, "direct:test", popPhone.RowTagAt(popPhone.SelectedRowIndex).StringValue), If(noPhone, "Test phone", popPhone.SelectedRowText), MtpHelperPath)
+		  w.MatchWindow(Self)
 		  If args.IndexOf("--show-pick=") < 0 Then w.AutoPreview(ArgValue(args, "--clashes="))
 		  w.Show
 		  If args.IndexOf("--show-pick=") >= 0 Then Timer.CallLater(500, AddressOf w.TestPick)
