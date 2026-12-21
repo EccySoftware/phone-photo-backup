@@ -20,7 +20,7 @@ including ones FolderMerge made (e.g. a merged photo folder on an external drive
 - **Verify every file after copying** (size at least; contents where the method allows) and retry on an
   MTP drop-out, the same way backups do. A failed file is reported, not left half-written:
   copy to a temporary name and rename when complete where the method allows it.
-- **Use the backup index** (`.pixel-backup-index.tsv`) together with a phone scan to know what the
+- **Use the backup index** (`.phone-backup-index.tsv`) together with a phone scan to know what the
   phone already has, so "restore all" does not send everything back again.
 
 ## Name clashes (a file with that name is already on the phone)

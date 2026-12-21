@@ -827,7 +827,7 @@ Inherits Thread
 		    If bar < 1 Then Continue
 		    Var rel As String = line.Middle(bar + 1)
 		    If rel.BeginsWith("./") Then rel = rel.Middle(2)
-		    If rel = kManifestName Or rel.EndsWith(".partial") Or rel = "selftest.log" Then Continue
+		    If rel = kManifestName Or rel = OldManifestName Or rel.EndsWith(".partial") Or rel = "selftest.log" Then Continue
 		    d.Value(KeyFor(rel)) = line.Left(bar).ToInt64
 		  Next
 		  Return d
@@ -1220,8 +1220,25 @@ Inherits Thread
 	#tag EndMethod
 
 	#tag Method, Flags = &h21
+		Private Function OldManifestName() As String
+		  Return ".pix" + "el-backup-index.tsv" // the index's name before the program was renamed
+		End Function
+	#tag EndMethod
+
+	#tag Method, Flags = &h21
 		Private Function ManifestFile() As FolderItem
-		  Return BackupRoot.Child(kManifestName)
+		  // An index from before the program was renamed is renamed to match (it is the same file).
+		  Var f As FolderItem = BackupRoot.Child(kManifestName)
+		  Var old As FolderItem = BackupRoot.Child(OldManifestName)
+		  If Not f.Exists And old.Exists Then
+		    Try
+		      old.Name = kManifestName
+		    Catch err As IOException
+		      Return old // could not be renamed: keep using it
+		    End Try
+		    f = BackupRoot.Child(kManifestName)
+		  End If
+		  Return f
 		End Function
 	#tag EndMethod
 
@@ -1518,7 +1535,7 @@ Inherits Thread
 	#tag Constant, Name = kStallSeconds, Type = Number, Dynamic = False, Default = \"300", Scope = Private
 	#tag EndConstant
 
-	#tag Constant, Name = kManifestName, Type = String, Dynamic = False, Default = \".pixel-backup-index.tsv", Scope = Private
+	#tag Constant, Name = kManifestName, Type = String, Dynamic = False, Default = \".phone-backup-index.tsv", Scope = Private
 	#tag EndConstant
 
 

@@ -19,7 +19,7 @@ See [docs/Connection-options.md](docs/Connection-options.md) for what each conne
   The app finds it there, or asks GVFS to mount it (**Find Phone** runs `gio mount`).
 * The folders you list (default `DCIM, Pictures, Movies`) are scanned recursively.
   Hidden items (`.thumbnails`, `.trashed-*`, `.pending-*`) are skipped.
-* The backup folder keeps an index file, `.pixel-backup-index.tsv`, with the size and
+* The backup folder keeps an index file, `.phone-backup-index.tsv`, with the size and
   modification time of every file copied. A file is copied when it is new, its size or
   date changed, or it is missing from the backup. Files already in the backup with the
   same size are added to the index without copying them again.
