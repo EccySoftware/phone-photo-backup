@@ -12,10 +12,10 @@ You can switch between them at any time, and files already backed up are never c
 
 | Option | Phone setting | Works on | Copy speed* | Verify speed* | Extra software |
 |---|---|---|---|---|---|
-| **Direct MTP** (recommended) | File transfer | Linux, macOS | about 29 MB/s | about 26 MB/s | `mtphelper` (included) and libusb |
+| **Direct MTP** (recommended) | File transfer | Linux | about 29 MB/s | about 26 MB/s | `mtphelper` (included) and libusb |
 | **MTP** | File transfer | Linux | about 8 MB/s | about 6 MB/s | gvfs-mtp and libmtp (Fedora desktop) |
 | **go-mtpfs** | File transfer | Linux | about 6.7 MB/s | about 7 MB/s | `go-mtpfs` (included), libusb, fuse3 |
-| **ADB** | USB debugging (developer options) | Linux, macOS | not measured | fast (the phone checks itself) | android-tools (`adb`) |
+| **ADB** | USB debugging (developer options) | Linux | not measured | fast (the phone checks itself) | android-tools (`adb`) |
 
 \* Measured on 14 Dec 2026 with an Android phone in a Fedora VirtualBox VM, copying the
 Movies folder (140 files, 893 MB). Speeds on a real PC are usually the same or better.
@@ -40,15 +40,13 @@ go-mtpfs, BSD licence) that OpenMTP's library is based on.
 **Drop-outs:** if nothing happens for 5 minutes the helper is stopped, the app waits for the
 phone to come back, and copies whatever didn't arrive. This repeats for up to 3 rounds.
 
-**Good:** by far the fastest. Needs no FUSE, GVFS or macFUSE. Works the same on Linux and macOS.
+**Good:** by far the fastest. Needs no FUSE or GVFS.
 
 **Watch out for:**
 - The scan starts slowly on big folders, because MTP asks for each file's details one at a time
   (DCIM with about 3800 files takes about 90 seconds). Copying then runs at full speed.
 - While Direct MTP is using the phone, it doesn't appear in the Files app. To get it back there,
   choose **MTP** and click **Find Phone**, or unplug and replug the phone.
-- **macOS:** `mtphelper` must be built once on a Mac (see the main README). Homebrew's `libusb`
-  must be installed. Quit Android File Transfer or OpenMTP first, because they hold on to the phone.
 
 **Choose...** (next to Phone folders) shows the phone's folders and what is inside each one.
 
@@ -73,7 +71,7 @@ the file.
 Files app. It copied the first full backup on the main machine with no drop-outs.
 
 **Watch out for:** about 3.5 times slower than Direct MTP. GVFS can sometimes pause for a while
-("lock up") and then carry on. Linux only (not offered on macOS).
+("lock up") and then carry on.
 
 **Choose...** (next to Phone folders) shows the phone's folders and what is inside each one; the first look in a big folder can take a minute.
 
@@ -104,13 +102,13 @@ normally has. Linux only. While it's in use, the phone doesn't appear in the Fil
 ## ADB (USB debugging)
 
 **What it is:** not MTP at all. ADB is Android's developer connection, used here through the
-`adb` command (Fedora package `android-tools`, or Homebrew `android-platform-tools` on macOS).
+`adb` command (Fedora package `android-tools`, Ubuntu package `adb`).
 
 **How it works:** the scan runs `find` and `stat` on the phone itself, each file is copied with
 `adb pull -a` (which keeps its date), and Verify has the phone work out each file's SHA-256
 checksum, so nothing has to cross the cable.
 
-**Good:** generally very reliable, and the fastest way to Verify. Works on Linux and macOS.
+**Good:** generally very reliable, and the fastest way to Verify.
 
 **Watch out for:** you must turn on **Developer options** and **USB debugging** on the phone,
 and allow the computer when the phone asks. **Help › ADB Setup Instructions...** has the steps.
@@ -145,7 +143,7 @@ Files that differ are listed as **DIFFERENT** and are copied again at the next b
 - **Phone not found:** unlock the phone and choose **File transfer** in its USB notification
   (or allow USB debugging for ADB), then click **Find Phone**.
 - **"No MTP devices found" for Direct MTP or go-mtpfs:** another program is holding the phone.
-  Close the Files app window showing the phone, OpenMTP or Android File Transfer, then try again.
+  Close the Files app window showing the phone, or any other program using it, then try again.
 - **In the VirtualBox VM:** the phone must be ticked under **Devices › USB**. If the VM goes to
   sleep, its USB can stop working until the VM is restarted, so turn off automatic suspend.
 - **On any computer:** turn off automatic suspend for long backups. Sleep interrupts USB.

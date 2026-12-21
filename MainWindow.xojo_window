@@ -494,7 +494,7 @@ End
 		  d.Message = "Using Direct MTP (OpenMTP-style engine)"
 		  d.Explanation = _
 		  "Direct MTP talks to the phone over USB itself, through a small helper program (mtphelper) built on the same MTP engine OpenMTP uses. " + _
-		  "No GVFS, FUSE or macFUSE is needed, and the phone only needs 'File transfer' mode: no developer options." + EndOfLine + EndOfLine + _
+		  "No GVFS or FUSE is needed, and the phone only needs 'File transfer' mode: no developer options." + EndOfLine + EndOfLine + _
 		  setup + EndOfLine + _
 		  "To use it: plug in and unlock the phone, choose 'File transfer', pick Direct MTP under Connection and click Find Phone." + EndOfLine + EndOfLine + _
 		  "Current status: " + status

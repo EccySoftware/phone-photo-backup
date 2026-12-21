@@ -167,7 +167,9 @@ Protected Module PhoneUtils
 		  Catch err As RuntimeException
 		  End Try
 		  candidates.Add("/usr/local/bin/mtphelper")
-		  candidates.Add("/opt/homebrew/bin/mtphelper")
+		  #If TargetMacOS Then
+		    candidates.Add("/opt/homebrew/bin/mtphelper")
+		  #EndIf
 		  For Each c As String In candidates
 		    c = c.ReplaceAll("//", "/")
 		    Var f As New FolderItem(c, FolderItem.PathModes.Native)
@@ -363,10 +365,15 @@ Protected Module PhoneUtils
 		Function AdbExePath() As String
 		  // Full path of the adb program, or "" if it is not installed.
 		  // Apps started from the macOS Finder don't see Homebrew's PATH, so check the usual places first.
-		  Var candidates() As String = Array("/opt/homebrew/bin/adb", "/usr/local/bin/adb", "/usr/bin/adb")
+		  Var candidates() As String = Array("/usr/local/bin/adb", "/usr/bin/adb")
+		  #If TargetMacOS Then
+		    candidates.AddAt(0, "/opt/homebrew/bin/adb")
+		  #EndIf
 		  Var home As FolderItem = SpecialFolder.UserHome
 		  If home <> Nil Then
-		    candidates.Add(home.NativePath + "/Library/Android/sdk/platform-tools/adb")
+		    #If TargetMacOS Then
+		      candidates.Add(home.NativePath + "/Library/Android/sdk/platform-tools/adb")
+		    #EndIf
 		    candidates.Add(home.NativePath + "/Android/Sdk/platform-tools/adb")
 		  End If
 		  For Each c As String In candidates

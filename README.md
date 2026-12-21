@@ -16,7 +16,6 @@ debugging). Optionally, files deleted on the phone are removed from the backup (
 
 Open `PhonePhotoBackup.xojo_project` in Xojo 2025r2 (text project format). Build with
 `tools/build.sh`: it drives the Xojo 2025r2 IDE over its scripting socket, so no clicks are needed.
-For macOS connection options see [docs/macOS-options.md](docs/macOS-options.md).
 
 See [docs/Connection-options.md](docs/Connection-options.md) for what each connection option does and which to use.
 
@@ -52,13 +51,13 @@ instead of going through GVFS and libmtp. The phone only needs **File transfer**
   If the connection drops during a backup, go-mtpfs is restarted. The mount is removed when
   the app closes.
 
-## Direct MTP method (Linux and macOS)
+## Direct MTP method
 
 The closest match to OpenMTP: `tools/mtphelper` is a small Go program built on the `mtp` package of
 go-mtpfs (New BSD License), the engine OpenMTP's go-mtpx library is based on. It talks MTP over USB
-through libusb, with no GVFS, FUSE or macFUSE. The app runs it to list folders (`mtphelper list`)
+through libusb, with no GVFS or FUSE. The app runs it to list folders (`mtphelper list`)
 and copies files in batches of 25 per MTP session (`mtphelper pull`); failed files are retried
-one at a time. On Linux the phone is first released from GVFS and go-mtpfs.
+one at a time. The phone is first released from GVFS and go-mtpfs.
 
 * Build it: `cd tools/mtphelper && go build -o ../bin/mtphelper .` (needs golang, gcc, libusb1-devel).
   `tools/build.sh` copies it next to the built program.
@@ -66,8 +65,6 @@ one at a time. On Linux the phone is first released from GVFS and go-mtpfs.
   `tools/mtphelper/third_party` (see its README). Their BSD licence texts are collected in
   `docs/THIRD-PARTY-LICENSES.txt` (made by `tools/make-licenses.sh`; run it again after changing the
   Go modules), and `tools/package.sh` installs that file with the program.
-* macOS: it must be built on a Mac (`xcode-select --install`, `brew install go libusb`, then the same
-  `go build`), and the Mac needs Homebrew's `libusb` to run it. Put `mtphelper` next to the .app.
 
 ## Choosing phone folders
 
