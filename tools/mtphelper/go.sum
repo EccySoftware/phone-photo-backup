@@ -1,0 +1,4 @@
+github.com/hanwen/go-mtpfs v1.0.1 h1:tAtb20DskQKAc9519GQbq+T2ovwWDeG/bIw42Aq1xgg=
+github.com/hanwen/go-mtpfs v1.0.1/go.mod h1:zE8mxWdlHWW9bOJeo8kyFRn2PCDAQBLRepS90caPHFA=
+github.com/hanwen/usb v0.0.0-20141217151552-69aee4530ac7 h1:fJ8PRDCj5Fa3oEwweff/QaCGUYjLjGUmCgeOUT+JkJM=
+github.com/hanwen/usb v0.0.0-20141217151552-69aee4530ac7/go.mod h1:yF/X+HyjXB5nFLDk2wr03cx0BRaFJ7iaAPFGRaKnwEk=

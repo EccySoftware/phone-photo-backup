@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone Photo Backup: copy photos from an Android phone to Linux</title>
+<meta name="description" content="A free Linux program that backs up photos and videos from an Android phone over a USB cable, checks the copies, and can put photos back.">
+<style>
+:root { --bg:#fbfaf7; --text:#22282b; --soft:#586267; --line:#d9d8d1; --panel:#f0efe9; --accent:#1c6650; --on-accent:#fff; color-scheme:light dark; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#171b1c; --text:#e6e8e5; --soft:#a5afae; --line:#343b3c; --panel:#202627; --accent:#7fcdb0; --on-accent:#10201a; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:1.06rem/1.6 system-ui, "Noto Sans", sans-serif; }
+main, footer { max-width:46rem; margin:0 auto; padding:0 1.25rem; }
+h1 { font-size:clamp(2rem, 6vw, 2.9rem); line-height:1.1; margin:3.5rem 0 1rem; letter-spacing:-.02em; }
+h2 { font-size:1.4rem; line-height:1.25; margin:3rem 0 .75rem; }
+p, ul, ol { margin:0 0 1rem; }
+li { margin-bottom:.45rem; }
+a { color:var(--accent); }
+.lead { font-size:1.2rem; color:var(--soft); }
+.button { display:inline-block; background:var(--accent); color:var(--on-accent); padding:.7rem 1.2rem; border-radius:6px; text-decoration:none; font-weight:600; margin:.5rem 0; }
+.button:focus-visible, a:focus-visible { outline:3px solid var(--text); outline-offset:3px; }
+code { font-family:ui-monospace, "Noto Sans Mono", monospace; font-size:.92em; }
+pre { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:.8rem 1rem; overflow-x:auto; }
+.note { background:var(--panel); border-radius:6px; padding:1rem 1.2rem; }
+.note p:last-child { margin:0; }
+.table { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; margin-bottom:1rem; }
+th, td { text-align:left; vertical-align:top; padding:.6rem .9rem .6rem 0; border-bottom:1px solid var(--line); }
+.shot { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:8px; margin-top:2rem; }
+footer { color:var(--soft); font-size:.92rem; border-top:1px solid var(--line); margin-top:3.5rem; padding-top:1.25rem; padding-bottom:3rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Phone Photo Backup</h1>
+<p class="lead">A free Linux program that copies photos and videos from an Android phone to your computer over a USB cable, checks the copies, and can put photos back on the phone.</p>
+<p><a class="button" href="https://github.com/EccySoftware/phone-photo-backup/releases/latest">Download for Linux</a></p>
+<p>For 64-bit Intel and AMD computers. There is no account to set up, and your photos stay on your own computer.</p>
+
+<p><img class="shot" src="screenshot.png" width="782" height="466" alt="The main window: connection, phone, phone folders and backup folder, with tick boxes for the options and buttons to start, verify, compare and restore."></p>
+
+<h2>Why it was written</h2>
+<p>Dragging photos off a phone with a file manager often stops part-way. Starting again copies everything once more, and can leave half-copied pictures and folders full of duplicates. Phone Photo Backup is made to carry on when the phone drops off the cable.</p>
+
+<h2>What it does</h2>
+<ul>
+<li><strong>Copies only what is new or changed</strong>, so later backups are much quicker than the first.</li>
+<li><strong>Carries on after a drop-out.</strong> It waits for the phone, reconnects and tries again. A half-copied file is never left under a photo's real name.</li>
+<li><strong>Shows you first.</strong> Tick “Preview only” to see what would be copied, without changing anything.</li>
+<li><strong>Checks the copies.</strong> Verify Backup compares them with the phone, byte for byte.</li>
+<li><strong>Lets you look inside the phone's folders</strong> when choosing what to back up.</li>
+<li><strong>Copies other files too, if you choose them.</strong> It normally copies only photos and videos. You can add single files, such as a document, or untick “Only photos and videos” to copy every type of file in the folders you chose.</li>
+<li><strong>Puts photos back.</strong> Restore finds what is missing from the phone and sends it. It never deletes anything already on the phone: if you replace a file, the old copy is renamed and kept.</li>
+</ul>
+
+<h2>Install</h2>
+<p>Download the file for your system, then open a terminal in your Downloads folder.</p>
+<p><strong>Fedora</strong></p>
+<pre><code>sudo dnf install ./phonephotobackup-*.x86_64.rpm</code></pre>
+<p><strong>Ubuntu, Debian or Linux Mint</strong></p>
+<pre><code>sudo apt install ./phonephotobackup_*_amd64.deb</code></pre>
+
+<h2>Your first backup</h2>
+<ol>
+<li>Connect the phone with a USB cable that carries data, and unlock it.</li>
+<li>Pull down the phone's notifications, tap the USB one and choose <strong>File transfer</strong>.</li>
+<li>Start Phone Photo Backup and click <strong>Find Phone</strong>.</li>
+<li>Choose the phone folders and the backup folder.</li>
+<li>Tick <strong>Preview only</strong> and start. If the list looks right, untick it and start again.</li>
+</ol>
+
+<h2>Ways to connect</h2>
+<div class="table"><table>
+<thead><tr><th>Connection</th><th>When to use it</th></tr></thead>
+<tbody>
+<tr><td>Direct MTP</td><td>Try this first. It was the quickest in our tests with File transfer, and keeps the dates of restored files.</td></tr>
+<tr><td>Desktop MTP (GVFS)</td><td>Uses the desktop's own phone support. Reading large folders can take minutes.</td></tr>
+<tr><td>go-mtpfs</td><td>Another choice if the first two give trouble.</td></tr>
+<tr><td>ADB</td><td>Backup only, for people who already use USB debugging.</td></tr>
+</tbody>
+</table></div>
+
+<h2>Before you rely on it</h2>
+<div class="note">
+<p><strong>Use it at your own risk.</strong> The program comes with no warranty. Check that your photos are safely backed up before you delete anything from your phone.</p>
+<p>It has been tested on Fedora Linux, with the Budgie and KDE Plasma desktops, but so far with only one Android phone. Other Android phones that offer File transfer should work, but may not.</p>
+<p>The backup folder is not encrypted, so keep it somewhere safe.</p>
+</div>
+
+<h2>Help and source code</h2>
+<p>Found a problem? <a href="https://github.com/EccySoftware/phone-photo-backup/issues">Report it on GitHub</a>, with your phone model, your Linux version and the connection you used. The log can contain file and folder names, so check it before you share it. If you don't use GitHub, email <a href="mailto:software@eccleston.com">software@eccleston.com</a>. The <a href="https://github.com/EccySoftware/phone-photo-backup">source code</a> is there too. The program is written in Xojo.</p>
+
+<h2>Licence</h2>
+<p>Phone Photo Backup is free software under the <a href="https://github.com/EccySoftware/phone-photo-backup/blob/main/LICENSE">MIT licence</a>: you may use, copy, change and share it. The helper programs include open-source code under BSD licences, and the Xojo libraries that come with it belong to Xojo, Inc.</p>
+</main>
+<footer>
+<p>Android and Google Photos are trademarks of Google LLC. This program is not made by, or connected with, Google.</p>
+</footer>
+</body>
+</html>
