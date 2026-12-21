@@ -1,10 +1,18 @@
 # Phone Photo Backup (Xojo, Linux)
 
-Copies photos and videos from an Android phone to a folder on a
-Linux computer over **MTP** (File transfer mode, through GNOME's GVFS), **go-mtpfs**
-(direct USB MTP like OpenMTP, also File transfer mode) or **ADB** (USB debugging),
-chosen under *Connection*. The window title and Help › About show the version and build time. Only new or changed files are copied. Optionally, files
-deleted on the phone are removed from the backup (or moved to `_Removed`).
+Copies photos and videos from an Android phone to a folder on a Linux computer over a USB cable.
+Only new or changed files are copied, the copies can be checked against the phone, and **Restore**
+puts missing photos back on the phone.
+
+**Other files too:** it copies only photos and videos unless you choose otherwise. In **Choose...**
+you can add single files, such as a document or a password-manager file, and they are copied with
+every backup. Or untick *Only photos and videos* to copy every type of file in the chosen folders.
+See [Choosing phone folders](#choosing-phone-folders).
+
+Four ways to connect, chosen under *Connection*: **Direct MTP** (built in), **MTP** through the
+desktop's GVFS, **go-mtpfs** (all three use the phone's File transfer mode) or **ADB** (USB
+debugging). Optionally, files deleted on the phone are removed from the backup (or moved to
+`_Removed`). The window title and Help › About show the version and build time.
 
 Open `PhonePhotoBackup.xojo_project` in Xojo 2025r2 (text project format). Build with
 `tools/build.sh`: it drives the Xojo 2025r2 IDE over its scripting socket, so no clicks are needed.
