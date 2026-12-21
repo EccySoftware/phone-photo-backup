@@ -35,7 +35,7 @@ footer { color:var(--soft); font-size:.92rem; border-top:1px solid var(--line); 
 <body>
 <main>
 <h1>Phone Photo Backup</h1>
-<p class="lead">A free Linux program that copies photos and videos, and any other files you choose, from an Android phone to your computer over a USB cable. It checks the copies, and can put photos back on the phone.</p>
+<p class="lead">A free Linux program that copies photos and videos, and any other files you choose, from an Android phone to your computer over a USB cable. It checks the copies, and can put them back on the phone.</p>
 <p><a class="button" href="https://github.com/EccySoftware/phone-photo-backup/releases/latest">Download for Linux</a></p>
 <p>For 64-bit Intel and AMD computers. There is no account to set up, and your photos stay on your own computer.</p>
 
@@ -52,8 +52,26 @@ footer { color:var(--soft); font-size:.92rem; border-top:1px solid var(--line); 
 <li><strong>Checks the copies.</strong> Verify Backup compares them with the phone, byte for byte.</li>
 <li><strong>Lets you look inside the phone's folders</strong> when choosing what to back up.</li>
 <li><strong>Copies other files too, if you choose them.</strong> It normally copies only photos and videos. You can add single files, such as a document, or untick “Only photos and videos” to copy every type of file in the folders you chose.</li>
-<li><strong>Puts photos back.</strong> Restore finds what is missing from the phone and sends it. It never deletes anything already on the phone: if you replace a file, the old copy is renamed and kept.</li>
+<li><strong>Puts files back.</strong> Restore finds what is missing from the phone and sends it. It never deletes anything already on the phone: if you replace a file, the old copy is renamed and kept.</li>
 </ul>
+
+<h2>What it can copy, and what it can't</h2>
+<p>Phone Photo Backup copies <em>files</em>: the photos, videos, documents and other files you can see in the phone's Files app. That makes it more than a photo backup. It is not a full backup of an Android phone, though.</p>
+<p><strong>It can copy</strong></p>
+<ul>
+<li><strong>Photos and videos</strong>, from the camera folder (DCIM), Pictures, Movies and any other folder you choose.</li>
+<li><strong>Single files you pick</strong>, such as a document or a password-manager file. They are copied with every backup. For a file whose name has a date or number in it, you can also include newer copies with a similar name.</li>
+<li><strong>Every file in a folder</strong>, of any type, if you untick “Only photos and videos”.</li>
+<li><strong>Any of these back to the phone.</strong> Restore is not limited to photos: it sends back whatever is in the backup folder you choose and missing from the phone.</li>
+</ul>
+<p><strong>It can't copy</strong></p>
+<ul>
+<li><strong>What apps keep to themselves</strong>: contacts, text messages, call history, chats (for example WhatsApp), app settings and saved games. Android does not let a program on a computer reach these over a USB cable. Use Google's own backup, or each app's backup, for them.</li>
+<li><strong>The apps themselves.</strong> They are installed again from the Play Store.</li>
+<li><strong>The <code>Android</code> folder</strong>, which holds apps' working data. It is left out when the whole phone is scanned, because copying it back could confuse the apps.</li>
+<li><strong>Hidden files and folders</strong>, whose names start with a dot, such as thumbnail caches and the phone's recycle bin.</li>
+</ul>
+<p>A file put back on the phone, such as a password-manager file, is just a file again: the app may need you to open or import it.</p>
 
 <h2>Install</h2>
 <p>Download the file for your system, then open a terminal in your Downloads folder.</p>
