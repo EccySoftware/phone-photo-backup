@@ -101,7 +101,7 @@ A folder already covered by one in the list isn't added twice, and folders insid
 folders are skipped when the backup runs. Removing a folder from the list keeps its backed-up files.
 
 **First remove, then add.** To change the list, first remove any files/folders you do not require from
-*Will be backed up*: select them and click **Remove**. Then add the folders you want. This matters most for
+*Will be backed up*: select them and click **Remove**. Then add the files/folders you want. This matters most for
 part of a folder: to back up `DCIM/Camera` but not the rest of `DCIM`, remove `DCIM` first, then
 find `DCIM/Camera` on the left and click **Add**. While `DCIM` is still in the list, `DCIM/Camera`
 is already part of it, so it can't be added (the window says so).
